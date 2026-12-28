@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lab Kalkulus</title>
+    <meta
+      name="claude:search"
+      content="Kalkulator kalkulus berbahasa Indonesia untuk turunan, integral, limit, dan deret Taylor. Pengguna mengetik fungsi lalu melihat hasil, langkah turunan, dan grafik. Ada juga ringkasan rumus kalkulus."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Lab Kalkulus</h1>
+      <p class="mute">
+        Turunan, integral, limit, dan deret Taylor, lengkap dengan grafik dan rumus.
+      </p>
+    </header>
+    <main>
+      <nav id="tabs" role="tablist">
+        <button data-m="der">Turunan</button><button data-m="int">Integral</button
+        ><button data-m="lim">Limit</button><button data-m="tay">Deret Taylor</button
+        ><button data-m="rumus">Rumus</button>
+      </nav>
+
+      <section id="calc" class="card">
+        <form id="form">
+          <label for="f">Fungsi f(x)</label>
+          <input id="f" value="x^2 * sin(x)" autocomplete="off" spellcheck="false" />
+          <div class="chips" id="chips"></div>
+          <p class="mute">
+            Tulis: <code>x^2</code>, <code>sqrt(x)</code>, <code>exp(x)</code>,
+            <code>ln(x)</code>, <code>log10(x)</code>, <code>sin cos tan</code>,
+            <code>asin atan</code>, <code>abs(x)</code>, <code>pi</code>, <code>e</code>.
+            Sudut dalam radian.
+          </p>
+          <div class="row" data-for="der">
+            <div>
+              <label for="ord">Orde turunan</label
+              ><select id="ord">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select>
+            </div>
+            <div>
+              <label for="x0">Evaluasi di x = (opsional)</label
+              ><input id="x0" value="1" />
+            </div>
+          </div>
+          <div class="row" data-for="int">
+            <div>
+              <label for="a">Batas bawah (boleh -inf)</label><input id="a" value="0" />
+            </div>
+            <div>
+              <label for="b">Batas atas (boleh inf)</label><input id="b" value="pi" />
+            </div>
+          </div>
+          <div class="row" data-for="lim">
+            <div>
+              <label for="c">x mendekati (boleh inf, -inf)</label
+              ><input id="c" value="0" />
+            </div>
+            <div>
+              <label for="side">Arah</label
+              ><select id="side">
+                <option value="both">Dua sisi</option>
+                <option value="r">Kanan (+)</option>
+                <option value="l">Kiri (−)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" data-for="tay">
+            <div><label for="t0">Pusat a</label><input id="t0" value="0" /></div>
+            <div>
+              <label for="n">Orde maksimum (1–8)</label
+              ><input id="n" type="number" min="1" max="8" value="5" />
+            </div>
+          </div>
+          <div class="row"><button class="go" type="submit">Hitung</button></div>
+        </form>
+      </section>
+
+      <section id="hasil" class="card" aria-live="polite">
+        <h2>Hasil</h2>
+        <div id="out"></div>
+      </section>
+
+      <section id="graf" class="card">
+        <h2>Grafik</h2>
+        <div class="legend" id="legend"></div>
+        <canvas id="cv" aria-label="Grafik fungsi"></canvas>
+        <p class="mute">
+          Seret untuk menggeser.
+          <button type="button" id="zin" aria-label="Perbesar">+</button>
+          <button type="button" id="zout" aria-label="Perkecil">−</button>
+          <button type="button" id="zr">Atur ulang</button>
+        </p>
+      </section>
+
+      <section id="rumus" hidden></section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@12.4.1/lib/browser/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="js/matematika.js"></script>
+    <script src="js/aplikasi.js"></script>
+  </body>
+</html>
