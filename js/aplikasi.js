@@ -16,6 +16,41 @@ let mode = "der",
 const defView = () => ({ x: 0, y: 0, w: 14 });
 view = defView();
 
+const THEME_KEY = "kalkulus-theme";
+
+function applyTheme(theme, persist = false) {
+  document.documentElement.dataset.theme = theme;
+  const toggle = $("theme-toggle");
+  const dark = theme === "dark";
+  toggle.querySelector("span").textContent = dark ? "☀️" : "🌙";
+  toggle.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+  toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (_) {}
+  }
+  if (typeof draw === "function") draw();
+}
+
+function initTheme() {
+  let theme = document.documentElement.dataset.theme;
+  if (theme !== "light" && theme !== "dark") {
+    theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  applyTheme(theme);
+  $("theme-toggle").onclick = () => {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+  };
+  matchMedia("(prefers-color-scheme: dark)").onchange = (event) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem(THEME_KEY);
+    } catch (_) {}
+    if (!saved) applyTheme(event.matches ? "dark" : "light");
+  };
+}
+
 function compute() {
   const out = $("out");
   curves = [];
@@ -367,6 +402,7 @@ function setMode(m) {
   compute();
 }
 function start() {
+  initTheme();
   $("rumus").innerHTML = RUMUS.map(
     ([t, l]) =>
       '<div class="card"><h2>' +
@@ -428,7 +464,6 @@ function start() {
     draw();
   };
   addEventListener("resize", draw);
-  matchMedia("(prefers-color-scheme:dark)").addEventListener("change", draw);
   setMode("der");
 }
 if (window.math && window.katex && window.nerdamer) start();

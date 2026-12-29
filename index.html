@@ -3,7 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>Lab Kalkulus</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("kalkulus-theme");
+          const theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch (_) {}
+      })();
+    </script>
     <meta
       name="claude:search"
       content="Kalkulator kalkulus berbahasa Indonesia untuk turunan, integral, limit, dan deret Taylor. Pengguna mengetik fungsi lalu melihat hasil, langkah turunan, dan grafik. Ada juga ringkasan rumus kalkulus."
@@ -16,10 +31,23 @@
   </head>
   <body>
     <header>
-      <h1>Lab Kalkulus</h1>
-      <p class="mute">
-        Turunan, integral, limit, dan deret Taylor, lengkap dengan grafik dan rumus.
-      </p>
+      <div class="header-row">
+        <div>
+          <h1>Lab Kalkulus</h1>
+          <p class="mute">
+            Turunan, integral, limit, dan deret Taylor, lengkap dengan grafik dan rumus.
+          </p>
+        </div>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Aktifkan mode gelap"
+          title="Ubah mode tema"
+        >
+          <span aria-hidden="true">🌙</span>
+        </button>
+      </div>
     </header>
     <main>
       <nav id="tabs" role="tablist">
