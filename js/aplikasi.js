@@ -40,7 +40,15 @@ function initTheme() {
   }
   applyTheme(theme);
   $("theme-toggle").onclick = () => {
-    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    const toggle = $("theme-toggle").getBoundingClientRect();
+    root.style.setProperty("--theme-origin-x", toggle.left + toggle.width / 2 + "px");
+    root.style.setProperty("--theme-origin-y", toggle.top + toggle.height / 2 + "px");
+    const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !prefersReducedMotion)
+      document.startViewTransition(() => applyTheme(nextTheme, true));
+    else applyTheme(nextTheme, true);
   };
   matchMedia("(prefers-color-scheme: dark)").onchange = (event) => {
     let saved = null;

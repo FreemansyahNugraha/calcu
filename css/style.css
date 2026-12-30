@@ -106,6 +106,29 @@ h1 {
   border-radius: 50%;
   font-size: 1.1rem;
 }
+.theme-toggle span {
+  display: inline-block;
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[data-theme="dark"] .theme-toggle span {
+  transform: rotate(180deg) scale(1.12);
+}
+@supports (view-transition-name: root) {
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: theme-reveal 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes theme-reveal {
+    from {
+      clip-path: circle(0 at var(--theme-origin-x, 50vw) var(--theme-origin-y, 50vh));
+    }
+    to {
+      clip-path: circle(150vmax at var(--theme-origin-x, 50vw) var(--theme-origin-y, 50vh));
+    }
+  }
+}
 h2 {
   font-size: 1.1rem;
   margin: 0 0 10px;
@@ -139,6 +162,7 @@ nav#tabs {
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(14px);
   scrollbar-width: thin;
+  transition: background-color 240ms ease, border-color 240ms ease;
 }
 button {
   font: inherit;
@@ -213,6 +237,7 @@ button.go {
   margin-bottom: 14px;
   box-shadow: 0 4px 16px rgb(23 32 43 / 4%);
   animation: card-enter 220ms ease both;
+  transition: background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
 }
 @keyframes card-enter {
   from {
@@ -239,6 +264,7 @@ select {
   border-radius: 8px;
   background: var(--bg);
   color: var(--ink);
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease;
 }
 input#f {
   font-family: ui-monospace, Consolas, monospace;
