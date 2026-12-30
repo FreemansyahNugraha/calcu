@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <title>Lab Kalkulus</title>
     <script>
       (() => {
@@ -30,12 +31,13 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <header>
+    <header class="page-header">
+      <p class="eyebrow"><span aria-hidden="true">✦</span>RUANG CALCU</p>
       <div class="header-row">
         <div>
           <h1>Lab Kalkulus</h1>
           <p class="mute">
-            Turunan, integral, limit, dan deret Taylor, lengkap dengan grafik dan rumus.
+            Jelajahi konsep kalkulus lewat perhitungan, visualisasi, dan kumpulan rumus.
           </p>
         </div>
         <button
@@ -50,11 +52,24 @@
       </div>
     </header>
     <main>
-      <nav id="tabs" role="tablist">
-        <button data-m="der">Turunan</button><button data-m="int">Integral</button
-        ><button data-m="lim">Limit</button><button data-m="tay">Deret Taylor</button
-        ><button data-m="rumus">Rumus</button>
+      <nav id="tabs" aria-label="Navigasi topik kalkulus">
+        <button class="nav-item" type="button" data-m="der" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">ƒ′</span><span>Turunan</span>
+        </button>
+        <button class="nav-item" type="button" data-m="int" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">∫</span><span>Integral</span>
+        </button>
+        <button class="nav-item" type="button" data-m="lim" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">→</span><span>Limit</span>
+        </button>
+        <button class="nav-item" type="button" data-m="tay" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">Σ</span><span>Deret Taylor</span>
+        </button>
+        <button class="nav-item" type="button" data-m="rumus" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true">π</span><span>Rumus</span>
+        </button>
       </nav>
+      <p id="mode-note" class="mode-note" aria-live="polite"></p>
 
       <section id="calc" class="card">
         <form id="form">

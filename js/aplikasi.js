@@ -390,7 +390,16 @@ const RUMUS = [
 
 function setMode(m) {
   mode = m;
-  for (const b of $("tabs").children) b.setAttribute("aria-selected", b.dataset.m === m);
+  const descriptions = {
+    der: "Temukan turunan, evaluasi di suatu titik, dan amati garis singgung.",
+    int: "Hitung antiturunan atau nilai integral tentu beserta luasnya.",
+    lim: "Perkirakan nilai limit dari kiri, kanan, atau menuju tak hingga.",
+    tay: "Bangun polinom Taylor dan bandingkan hampiran dengan fungsi.",
+    rumus: "Jelajahi ringkasan rumus penting dalam kalkulus.",
+  };
+  for (const b of $("tabs").querySelectorAll("[data-m]"))
+    b.setAttribute("aria-pressed", b.dataset.m === m ? "true" : "false");
+  $("mode-note").textContent = descriptions[m];
   const r = m === "rumus";
   $("rumus").hidden = !r;
   ["calc", "hasil", "graf"].forEach((i) => ($(i).hidden = r));
@@ -429,7 +438,22 @@ function start() {
     $("chips").append(b);
   }
   $("tabs").onclick = (e) => {
-    if (e.target.dataset.m) setMode(e.target.dataset.m);
+    const button = e.target.closest("[data-m]");
+    if (button) setMode(button.dataset.m);
+  };
+  $("tabs").onkeydown = (e) => {
+    const buttons = Array.from($("tabs").querySelectorAll("[data-m]"));
+    const index = buttons.indexOf(document.activeElement);
+    if (index < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const next =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? buttons.length - 1
+          : (index + (e.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length;
+    buttons[next].focus();
+    setMode(buttons[next].dataset.m);
   };
   $("form").onsubmit = (e) => {
     e.preventDefault();
